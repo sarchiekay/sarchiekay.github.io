@@ -2,7 +2,7 @@
 
 Personal portfolio site for Sarah Kwenda, Product Owner specialising in fintech, consumer credit, digital wallets, and payments for emerging markets.
 
-**Live:** https://sarchiekay.github.io
+**Live:** https://sarahkwenda.co.za
 
 ## About
 
