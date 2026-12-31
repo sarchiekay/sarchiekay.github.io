@@ -2,7 +2,7 @@
 
 Personal portfolio site for Sarah Kwenda, Product Owner specialising in fintech, consumer credit, digital wallets, and payments for emerging markets.
 
-**Live:** https://sarahkwenda.com
+**Live:** https://sarchiekay.github.io
 
 ## About
 
@@ -12,8 +12,9 @@ This is a static HTML portfolio built with semantic HTML, vanilla CSS, and no de
 
 - **Who I Am** — My story and background
 - **What I Do** — Core services and delivery approach
-- **My Work** — 5 selected case studies
+- **My Work** — 4 selected case studies
 - **Where I've Been** — Timeline of roles and experience
+- **Toolkit** — Tools I use as a Product Owner
 - **Credentials** — Certifications and domain expertise
 - **How I Work** — AI-augmented delivery and current focus
 - **Let's Connect** — Contact and opportunities
@@ -40,14 +41,6 @@ This site is deployed via GitHub Pages. Push to `main` and it auto-deploys withi
 ```bash
 git push origin main
 ```
-
-## Custom Domain
-
-The site points to `sarahkwenda.com` via DNS. To update:
-
-1. Buy domain on Namecheap/Google Domains
-2. Point nameservers to GitHub Pages: `cname.github.com`
-3. Add CNAME record in GitHub repo root (or Pages settings)
 
 ## License
 
