@@ -86,6 +86,20 @@
     transition: background 0.2s !important;
   }
   .nav-cta:hover { background: var(--sage-dark) !important; }
+  .nav-toggle {
+    display: none;
+    width: 44px; height: 44px;
+    margin-right: -10px;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+  }
+  .nav-toggle .icon-close { display: none; }
+  .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+  .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
 
   /* ─── HERO ─── */
   #hero {
@@ -634,7 +648,22 @@
   }
   @media (max-width: 768px) {
     nav { padding: 0 24px; }
+    .nav-toggle { display: flex; }
     .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      padding: 8px 24px 24px;
+      background: #3D6B50;
+      box-shadow: 0 16px 32px rgba(45,74,56,0.25);
+    }
+    .nav-links.open a { display: block; padding: 14px 0; font-size: 16px; color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .nav-links.open .nav-cta { margin-top: 16px; padding: 12px 22px; text-align: center; border-bottom: none; }
     section { padding: 72px 24px; }
     #hero { padding: 100px 24px 72px; }
     .contact-grid, .creds-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -654,7 +683,11 @@
 <!-- NAV -->
 <nav>
   <a href="#hero" class="nav-logo">Sarah <span>Kwenda</span></a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+    <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">Who I Am</a></li>
     <li><a href="#services">What I Do</a></li>
     <li><a href="#work">My Work</a></li>
@@ -1085,6 +1118,23 @@
   </div>
   <div class="footer-copy">Johannesburg, South Africa</div>
 </footer>
+
+<script>
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var links = document.getElementById('nav-links');
+    function setMenu(open) {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+    }
+    toggle.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+    links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('nav')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
+    });
+  })();
+</script>
 
 </body>
 </html>

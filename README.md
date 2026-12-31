@@ -24,7 +24,7 @@ This is a static HTML portfolio built with semantic HTML, vanilla CSS, and no de
 - Pure HTML + CSS (no build process, no dependencies)
 - Responsive design (mobile-first)
 - Semantic HTML for accessibility
-- Zero JavaScript (except smooth scroll via browser)
+- One small inline script for the phone menu, no other JavaScript
 
 ## Local Development
 
@@ -32,7 +32,7 @@ This is a static HTML portfolio built with semantic HTML, vanilla CSS, and no de
 npx serve .
 ```
 
-Serves on `localhost:3000`. Changes are live.
+Serves on `localhost:3456`. Changes are live.
 
 ## Deployment
 
