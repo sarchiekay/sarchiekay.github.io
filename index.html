@@ -287,35 +287,6 @@
     gap: 64px;
     align-items: start;
   }
-  .about-photo { display: none; }
-  .about-img {
-    width: 100%;
-    border-radius: 16px;
-    display: block;
-    object-fit: cover;
-    aspect-ratio: 3 / 4;
-    box-shadow: 0 20px 60px rgba(45,74,56,0.15);
-    border: 4px solid var(--sage-light);
-  }
-  .about-img-placeholder {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border-radius: 16px;
-    background: linear-gradient(135deg, var(--sage-light) 0%, var(--bg-light) 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 4px solid var(--sage-border);
-    box-shadow: 0 20px 60px rgba(45,74,56,0.10);
-    color: var(--sage-dark);
-    font-size: 13px;
-    font-weight: 500;
-    gap: 12px;
-    text-align: center;
-    padding: 24px;
-  }
-  .about-img-placeholder span { font-size: 40px; display: block; }
   .about-right { display: flex; flex-direction: column; gap: 40px; }
   .about-text p {
     font-size: 16px;
@@ -441,37 +412,10 @@
   /* ─── TOOLKIT ─── */
   #toolkit { background: var(--bg-light); }
   #toolkit .section-intro { margin-bottom: 36px; }
-  .toolkit-panel {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 4px 28px;
-  }
-  .tool-row {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 16px;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .tool-row:last-child { border-bottom: none; }
-  .tool-row-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sage-dark); }
-  .tool-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .tool-chip {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
-    background: var(--bg-light);
-    border: 1px solid var(--sage-light);
-    border-radius: 8px;
-    transition: border-color 0.2s;
-  }
-  .tool-chip:hover { border-color: var(--sage-border); }
-  .tool-chip img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
-  .tool-name { display: block; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.3; }
-  .tool-use { display: block; font-size: 12px; color: var(--text-light); line-height: 1.4; }
+  .tool-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool-chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--white); border: 1px solid var(--border); border-radius: 50px; }
+  .tool-chip img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+  .tool-name { font-size: 14px; font-weight: 500; color: var(--text); }
 
   /* ─── CREDENTIALS ─── */
   #credentials { background: #3D6B50; }
@@ -508,50 +452,6 @@
     transition: background 0.2s;
   }
   .tag:hover { background: rgba(114,176,138,0.18); }
-
-  /* ─── AI SECTION ─── */
-  #ai { background: #2D4A38; }
-  #ai .section-label { color: var(--sage); }
-  #ai .section-title { color: var(--white); }
-  #ai .section-intro { color: rgba(255,255,255,0.55); }
-  .ai-inner { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: start; }
-  .ai-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(114,176,138,0.2);
-    padding: 24px 28px;
-    border-radius: 8px;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .ai-card:hover { background: rgba(114,176,138,0.08); border-color: rgba(114,176,138,0.4); }
-  .ai-card h4 {
-    font-family: 'Inter', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 10px;
-    letter-spacing: 0;
-  }
-  .ai-card p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
-  .ai-closing {
-    font-size: 15px;
-    color: rgba(255,255,255,0.35);
-    font-style: italic;
-    margin-top: 28px;
-  }
-  .ai-photo {
-    position: sticky;
-    top: 88px;
-  }
-  .ai-photo img {
-    width: 100%;
-    border-radius: 16px;
-    display: block;
-    object-fit: cover;
-    aspect-ratio: 3 / 4;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    border: 4px solid rgba(114,176,138,0.2);
-    filter: grayscale(20%);
-  }
 
   /* ─── CONTACT ─── */
   #contact { background: var(--bg-light); }
@@ -633,18 +533,53 @@
   .footer-links a:hover { color: var(--sage); }
   .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
 
+  /* ─── TIGHTER LAYOUT ─── */
+  section { padding: 56px 48px; }
+  #hero { padding: 112px 48px 56px; }
+  .hero-badge { margin-bottom: 20px; }
+  .hero-tags { margin-bottom: 28px; }
+  .section-label { margin-bottom: 10px; }
+  .section-title { font-size: clamp(28px, 3vw, 38px); margin-bottom: 10px; }
+  .section-intro, #toolkit .section-intro { margin-bottom: 24px; }
+  .about-grid { margin-top: 12px; }
+  .about-right { gap: 24px; }
+  .about-text { columns: 2; column-gap: 40px; }
+  .about-text p { font-size: 15px; line-height: 1.7; margin-bottom: 14px; }
+  .about-stats { flex-direction: row; flex-wrap: wrap; }
+  .stat-card { flex: 1 1 240px; padding: 14px 18px; }
+  .pillars { gap: 16px; }
+  .pillar { padding: 20px; }
+  .pillar-icon { margin-bottom: 10px; }
+  .pillar h3 { font-size: 19px; margin-bottom: 8px; }
+  .services-note { margin-top: 24px; }
+  .services-note p { color: var(--text-muted); }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .how-grid h3 { font-size: 19px; font-weight: 500; margin-bottom: 8px; }
+  .how-grid p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  .case { padding: 22px 28px; margin-bottom: 10px; }
+  .case h3 { font-size: 20px; margin-bottom: 6px; }
+  .case p { font-size: 14px; max-width: 880px; }
+  .timeline-item { padding-left: 52px; margin-bottom: 16px; }
+  .timeline-role { font-size: 17px; }
+  .timeline-company { margin-bottom: 0; }
+  .creds-grid { gap: 10px; margin-bottom: 28px; }
+  .cred-card { padding: 14px 20px; }
+  .cred-year { font-size: 20px; }
+  .tags-label { margin-bottom: 12px; }
+  .contact-grid { gap: 32px; margin-top: 12px; }
+  .contact-right { padding: 28px; }
+  .contact-right p { margin-bottom: 16px; }
+  .open-to-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+
+  .timeline-desc { font-size: 13.5px; line-height: 1.6; max-width: 900px; margin-top: 4px; }
+  .tags-wrap { gap: 6px; }
+  .tag { font-size: 11.5px; padding: 3px 10px; }
+
   /* ─── RESPONSIVE ─── */
   @media (max-width: 900px) {
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .about-photo { position: static; max-width: 320px; margin: 0 auto; }
-  }
-  @media (max-width: 900px) {
-    .ai-inner { grid-template-columns: 1fr; gap: 40px; }
-    .ai-photo { position: static; max-width: 320px; margin: 0 auto; }
-  }
-  @media (max-width: 900px) {
-    #hero { flex-direction: column-reverse; gap: 40px; }
+    #hero { flex-direction: column-reverse; gap: 32px; }
     .hero-photo { width: 240px; }
+    .how-grid, .about-text { grid-template-columns: 1fr; columns: 1; }
   }
   @media (max-width: 768px) {
     nav { padding: 0 24px; }
@@ -664,12 +599,11 @@
     }
     .nav-links.open a { display: block; padding: 14px 0; font-size: 16px; color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.12); }
     .nav-links.open .nav-cta { margin-top: 16px; padding: 12px 22px; text-align: center; border-bottom: none; }
-    section { padding: 72px 24px; }
-    #hero { padding: 100px 24px 72px; }
+    section { padding: 40px 24px; }
+    #hero { padding: 88px 24px 40px; }
     .contact-grid, .creds-grid { grid-template-columns: 1fr; gap: 32px; }
     .pillars { grid-template-columns: 1fr; }
-    .toolkit-panel { padding: 4px 20px; }
-    .tool-row { grid-template-columns: 1fr; gap: 10px; }
+    .open-to-list { grid-template-columns: 1fr; }
     .case { grid-template-columns: 1fr; }
     .case-number { display: none; }
     footer { padding: 24px; flex-direction: column; text-align: center; }
@@ -693,7 +627,6 @@
     <li><a href="#work">My Work</a></li>
     <li><a href="#experience">Where I've Been</a></li>
     <li><a href="#toolkit">Toolkit</a></li>
-    <li><a href="#ai">How I Work</a></li>
     <li><a href="#contact" class="nav-cta">Let's Connect</a></li>
   </ul>
 </nav>
@@ -727,21 +660,6 @@
     <div class="section-label">My Story</div>
     <div class="about-grid">
 
-      <div class="about-photo">
-        <img
-          src="assets/sarah-2.jpg"
-          alt="Sarah Kwenda"
-          class="about-img"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          style="object-position: center top;"
-        >
-        <div class="about-img-placeholder" style="display:none;">
-          <span>📸</span>
-          Add your photo here:<br>
-          <code style="font-size:11px; margin-top:4px; color: var(--sage-dark);">assets/sarah.jpg</code>
-        </div>
-      </div>
-
       <div class="about-right">
         <div class="about-text">
           <p>I studied environmental science some time back at UCT - not exactly the typical route into tech. I fell into a startup, The Greenest Office, as a Client Liaison (if we ever meet, I'll tell you how that happened - it involved two lads - a Brit and a Kiwi, both twice my age - and tequilas in an English pub in Cape Town. I ended up working with them for 7 years). I was good at it. And somewhere between the customer calls and the support tickets, I realised I had more questions about the product than answers. Turns out being a natural planner with an eye for detail, a habit of asking too many questions, and a need to understand how things actually work - is quite useful when your job is to make sure nothing gets missed.</p>
@@ -757,10 +675,6 @@
           <div class="stat-card">
             <div class="stat-number">7<span>+</span></div>
             <div class="stat-label">Years in regulated and compliance-driven product delivery</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">4<span>×</span></div>
-            <div class="stat-label">Certified - Advanced Scrum PO, Scrum PO, Scrum Master, and PRINCE2 Agile Foundation</div>
           </div>
         </div>
       </div>
@@ -797,8 +711,18 @@
         <p>I own the product from dev, testing to launch through steady state: support training, SOP creation, in-country UAT, compliance sign-offs, reconciliation testing. Not because I do all the work, but because someone needs to own the whole thread and ensure nothing slips. If it touches the product, I'm accountable for it.</p>
       </div>
     </div>
-    <div style="margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--border);">
-      <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8;">I'm an Advanced Certified Scrum Product Owner, and certified in Scrum Master and PRINCE2 Agile. The frameworks have been the foundation that help me support the team to ship, iterate and improve. I'm fluent in Agile, and I have learned that it works best when it serves the team, not the other way around. Scrum must work for us. Not us for Scrum.</p>
+    <div class="services-note">
+      <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8;">Agile frameworks have been the foundation that help me support the team to ship, iterate and improve. I'm fluent in Agile, and I have learned that it works best when it serves the team, not the other way around. Scrum must work for us. Not us for Scrum.</p>
+    </div>
+    <div class="how-grid">
+      <div>
+        <h3>AI, honestly.</h3>
+        <p>I'm not an AI practitioner. I'm a PM who decided that waiting for AI to become someone else's job was a mistake. I explore AI tooling and build automations that serve the team: streamlining workflows, drafting specs faster, handling repetitive work so people can focus on harder problems.</p>
+      </div>
+      <div>
+        <h3>How I lead</h3>
+        <p>I lead with clarity, not hierarchy. I'm direct, give feedback early, and set expectations clearly so the team knows where they stand. I hold the thread across delivery, stakeholders, and the details that fall between our multiple engineering teams so nothing gets lost and no one is left guessing. I trust people to own their work and I step in when they need any blockers removed.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -855,7 +779,7 @@
             <span class="case-date"><a href="https://www.linkedin.com/company/thegreenestoffice/?originalSubdomain=za" target="_blank">The Greenest Office</a> · 2018–2022</span>
           </div>
           <h3>Enterprise SaaS Platform Delivery</h3>
-          <p>Scaled product from &lt;10 to 120+ clients (enterprise, small/medium-sized businesses (e.g. AHF, IHG, Burger King, Kauai). Full product ownership across compliance, time &amp; attendance, health &amp; safety, and checklist modules. Managed product development lifecycles of the various applications, feature development, customer support escalations, and go-live coordination.</p>
+          <p>Scaled product from &lt;10 to 120+ clients (enterprise and small/medium-sized businesses, e.g. AHF, IHG, Burger King, Kauai). Full product ownership across compliance, time &amp; attendance, health &amp; safety, and checklist modules. Managed product development lifecycles of the various applications, feature development, customer support escalations, and go-live coordination.</p>
         </div>
         <div class="case-number">04</div>
       </div>
@@ -879,7 +803,7 @@
           <span class="timeline-date">2024 – Present</span>
         </div>
         <div class="timeline-company"><a href="https://www.mukuru.com" target="_blank">Mukuru</a></div>
-        <p class="timeline-desc">Joined full time after consulting for Mukuru through Deimos. Fintech product ownership across consumer credit, digital wallets, and payments for African markets. Shipped Mukuru's first commercial loan product. Delivered the wallet migration, keeping loan disbursements and collections live with zero downtime. Building products for people who genuinely need them to work.</p>
+        <p class="timeline-desc">Came in as a consultant through Deimos, then joined full time. I own the credit portfolio and payments for African markets. Shipped Mukuru's first commercial loan product and delivered the wallet migration with zero downtime. Building products for people who genuinely need them to work.</p>
       </div>
 
       <div class="timeline-item">
@@ -889,7 +813,7 @@
           <span class="timeline-date">2022 – 2024</span>
         </div>
         <div class="timeline-company"><a href="https://www.deimos.io" target="_blank">Deimos Cloud</a></div>
-        <p class="timeline-desc">Contracted PO across cloud and consulting engagements. Worked on internal projects for the cloud reseller division, consulted for <a href="https://www.mukuru.com" target="_blank" style="color:var(--sage-dark);border-bottom:1px solid var(--sage-border);">Mukuru</a> across remittance, compliance, and payments, and supported <a href="https://iidentifii.com" target="_blank" style="color:var(--sage-dark);border-bottom:1px solid var(--sage-border);">Identifii</a> on competitive analysis and project planning. Every engagement was different. Getting up to speed fast and earning trust faster - that's the skill I took away.</p>
+        <p class="timeline-desc">Contracted PO across cloud, <a href="https://www.mukuru.com" target="_blank" style="color:var(--sage-dark);border-bottom:1px solid var(--sage-border);">Mukuru</a> (remittance, compliance, payments) and <a href="https://iidentifii.com" target="_blank" style="color:var(--sage-dark);border-bottom:1px solid var(--sage-border);">Identifii</a>. Every engagement was different. Getting up to speed fast and earning trust faster - that's the skill I took away.</p>
       </div>
 
       <div class="timeline-item">
@@ -899,7 +823,7 @@
           <span class="timeline-date">2021 – 2022</span>
         </div>
         <div class="timeline-company"><a href="https://www.gearly.io" target="_blank">Gearly</a></div>
-        <p class="timeline-desc">Concurrent role at a startup spun up by The Greenest Office founders. Led the product effort to digitise document signing and workflow management - taking paper-based business processes and rebuilding them for the digital world.</p>
+        <p class="timeline-desc">A concurrent role at a startup spun up by The Greenest Office founders. Document signing and workflows: taking paper-based business processes and rebuilding them for the digital world.</p>
       </div>
 
       <div class="timeline-item">
@@ -909,7 +833,7 @@
           <span class="timeline-date">2018 – 2022</span>
         </div>
         <div class="timeline-company"><a href="https://www.linkedin.com/company/thegreenestoffice/?originalSubdomain=za" target="_blank">The Greenest Office</a></div>
-        <p class="timeline-desc">Full product ownership for enterprise SaaS - compliance, time &amp; attendance, health &amp; safety, and checklist platforms - digitising paper-based processes across mobile and web. In my last two and a half years I stepped into a 2IC role, overseeing development, support, client management, after-sales, and contributing to strategy. This is where I learned to own the whole thing - and then some.</p>
+        <p class="timeline-desc">Owned enterprise SaaS across compliance, time &amp; attendance, health &amp; safety and checklists, then spent just over two and a half years as 2IC, overseeing development, support and client management. This is where I learned to own the whole thing - and then some.</p>
       </div>
 
       <div class="timeline-item">
@@ -919,7 +843,7 @@
           <span class="timeline-date">2017</span>
         </div>
         <div class="timeline-company"><a href="https://www.linkedin.com/company/thegreenestoffice/?originalSubdomain=za" target="_blank">The Greenest Office</a></div>
-        <p class="timeline-desc">Led a small support team. Realised I was more interested in why the product had problems than just fixing them. The beginning of the pivot toward product.</p>
+        <p class="timeline-desc">Led a small support team and got more curious about why the product had problems than just fixing them. The beginning of the pivot toward product.</p>
       </div>
 
       <div class="timeline-item">
@@ -929,7 +853,7 @@
           <span class="timeline-date">2015 – 2016</span>
         </div>
         <div class="timeline-company"><a href="https://www.linkedin.com/company/thegreenestoffice/?originalSubdomain=za" target="_blank">The Greenest Office</a></div>
-        <p class="timeline-desc">Where it started - closest to the customer, translating what they needed into something the team could act on. Turns out that's still basically the job.</p>
+        <p class="timeline-desc">Where it started: closest to the customer, turning what they needed into something the team could act on. Turns out that's still basically the job.</p>
       </div>
 
     </div>
@@ -942,56 +866,21 @@
     <div class="section-label">Toolkit</div>
     <h2 class="section-title">The tools behind the work.</h2>
     <p class="section-intro">Tools don't ship products, teams do. But the right stack keeps everyone working from the same picture.</p>
-    <div class="toolkit-panel">
-      <div class="tool-row">
-        <div class="tool-row-label">Planning &amp; Delivery</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/jira.svg" alt="" loading="lazy"><div><span class="tool-name">Jira</span><span class="tool-use">Backlog, stories &amp; sprints</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/asana.svg" alt="" loading="lazy"><div><span class="tool-name">Asana</span><span class="tool-use">Launch &amp; readiness tracking</span></div></div>
-        </div>
-      </div>
-      <div class="tool-row">
-        <div class="tool-row-label">Docs &amp; Systems</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/confluence.svg" alt="" loading="lazy"><div><span class="tool-name">Confluence</span><span class="tool-use">Specs, SOPs &amp; runbooks</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/lucid.svg" alt="" loading="lazy"><div><span class="tool-name">Lucidchart</span><span class="tool-use">Sequence diagrams &amp; flows</span></div></div>
-        </div>
-      </div>
-      <div class="tool-row">
-        <div class="tool-row-label">Design &amp; Prototyping</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/balsamiq.png" alt="" loading="lazy"><div><span class="tool-name">Balsamiq</span><span class="tool-use">Low-fi wireframes</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/magicpatterns.svg" alt="" loading="lazy"><div><span class="tool-name">Magic Patterns</span><span class="tool-use">AI prototypes from stories</span></div></div>
-        </div>
-      </div>
-      <div class="tool-row">
-        <div class="tool-row-label">Collaboration</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/miro.svg" alt="" loading="lazy"><div><span class="tool-name">Miro</span><span class="tool-use">Workshops &amp; story mapping</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/slack.svg" alt="" loading="lazy"><div><span class="tool-name">Slack</span><span class="tool-use">Async comms &amp; incidents</span></div></div>
-        </div>
-      </div>
-      <div class="tool-row">
-        <div class="tool-row-label">Productivity</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/microsoft365.svg" alt="" loading="lazy"><div><span class="tool-name">Microsoft 365</span><span class="tool-use">Excel, PowerPoint &amp; Teams</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/google-workspace.svg" alt="" loading="lazy"><div><span class="tool-name">Google Workspace</span><span class="tool-use">Docs, Sheets &amp; Meet</span></div></div>
-        </div>
-      </div>
-      <div class="tool-row">
-        <div class="tool-row-label">Engineering Visibility</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/gitlab.svg" alt="" loading="lazy"><div><span class="tool-name">GitLab</span><span class="tool-use">MRs from branch to prod</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/grafana.svg" alt="" loading="lazy"><div><span class="tool-name">Grafana</span><span class="tool-use">Logs &amp; health checks</span></div></div>
-        </div>
-      </div>
-      <div class="tool-row">
-        <div class="tool-row-label">AI-Augmented Work</div>
-        <div class="tool-chips">
-          <div class="tool-chip"><img src="assets/icons/claude.svg" alt="" loading="lazy"><div><span class="tool-name">Claude Code</span><span class="tool-use">Stories, investigation &amp; automation</span></div></div>
-          <div class="tool-chip"><img src="assets/icons/granola.svg" alt="" loading="lazy"><div><span class="tool-name">Granola</span><span class="tool-use">AI meeting notes</span></div></div>
-        </div>
-      </div>
+    <div class="tool-strip">
+      <div class="tool-chip"><img src="assets/icons/jira.svg" alt="" loading="lazy"><span class="tool-name">Jira</span></div>
+      <div class="tool-chip"><img src="assets/icons/asana.svg" alt="" loading="lazy"><span class="tool-name">Asana</span></div>
+      <div class="tool-chip"><img src="assets/icons/confluence.svg" alt="" loading="lazy"><span class="tool-name">Confluence</span></div>
+      <div class="tool-chip"><img src="assets/icons/lucid.svg" alt="" loading="lazy"><span class="tool-name">Lucidchart</span></div>
+      <div class="tool-chip"><img src="assets/icons/balsamiq.png" alt="" loading="lazy"><span class="tool-name">Balsamiq</span></div>
+      <div class="tool-chip"><img src="assets/icons/magicpatterns.svg" alt="" loading="lazy"><span class="tool-name">Magic Patterns</span></div>
+      <div class="tool-chip"><img src="assets/icons/miro.svg" alt="" loading="lazy"><span class="tool-name">Miro</span></div>
+      <div class="tool-chip"><img src="assets/icons/slack.svg" alt="" loading="lazy"><span class="tool-name">Slack</span></div>
+      <div class="tool-chip"><img src="assets/icons/microsoft365.svg" alt="" loading="lazy"><span class="tool-name">Microsoft 365</span></div>
+      <div class="tool-chip"><img src="assets/icons/google-workspace.svg" alt="" loading="lazy"><span class="tool-name">Google Workspace</span></div>
+      <div class="tool-chip"><img src="assets/icons/gitlab.svg" alt="" loading="lazy"><span class="tool-name">GitLab</span></div>
+      <div class="tool-chip"><img src="assets/icons/grafana.svg" alt="" loading="lazy"><span class="tool-name">Grafana</span></div>
+      <div class="tool-chip"><img src="assets/icons/claude.svg" alt="" loading="lazy"><span class="tool-name">Claude Code</span></div>
+      <div class="tool-chip"><img src="assets/icons/granola.svg" alt="" loading="lazy"><span class="tool-name">Granola</span></div>
     </div>
   </div>
 </section>
@@ -1067,23 +956,6 @@
     </div>
   </div>
 </section>
-
-<!-- AI SECTION -->
-<section id="ai">
-  <div class="section-inner">
-    <div class="section-label">Currently</div>
-    <h2 class="section-title">AI, honestly.</h2>
-    <p class="section-intro">I'm not an AI practitioner. I'm a PM who decided that waiting for AI to become someone else's job was a mistake.</p>
-    <p style="font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.8; max-width: 680px; margin-top: 0;">I explore AI tooling and build automations that serve the team. It's practical stuff - streamlining workflows, drafting specs faster, handling repetitive work so people can focus on harder problems.</p>
-
-    <div style="margin-top: 56px; padding-top: 48px; border-top: 1px solid rgba(114,176,138,0.2);">
-      <div class="tags-label" style="color: var(--sage); margin-bottom: 20px;">HOW I LEAD</div>
-      <p style="font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.8; max-width: 680px;">I lead with clarity, not hierarchy. I'm direct, give feedback early, and set expectations clearly so the team knows where they stand. I hold the thread across delivery, stakeholders, and the details that fall between our multiple engineering teams so nothing gets lost and no one is left guessing. I trust people to own their work and I step in when they need any blockers removed.</p>
-    </div>
-
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-inner">
