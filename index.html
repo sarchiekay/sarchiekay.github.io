@@ -101,6 +101,12 @@
     text-decoration: none;
     letter-spacing: -0.3px;
   }
+  .nav-logo { white-space: nowrap; }
+  .nav-brand { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
+  .nav-meta { display: flex; gap: 12px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85); white-space: nowrap; }
+  .nav-open::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; margin-right: 6px; vertical-align: middle; }
+  @media (max-width: 1000px) { .nav-brand { flex-direction: column; align-items: flex-start; } }
+  @media (min-width: 769px) and (max-width: 900px) { nav .nav-links { gap: 20px; } }
   .nav-logo span { color: var(--sage); }
   .nav-links {
     display: flex;
@@ -188,27 +194,6 @@
     max-width: 560px;
     position: relative;
     z-index: 1;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(114,176,138,0.15);
-    border: 1px solid rgba(114,176,138,0.35);
-    color: var(--sage);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 20px;
-    margin-bottom: 32px;
-    letter-spacing: 0.3px;
-  }
-  .hero-badge::before {
-    content: '';
-    width: 7px; height: 7px;
-    background: #4ade80;
-    border-radius: 50%;
-    display: inline-block;
   }
   .hero-h1 {
     font-family: 'Inter', sans-serif;
@@ -407,7 +392,7 @@
     color: var(--sage-dark);
     background: var(--sage-light);
     padding: 3px 10px;
-    border-radius: 20px;
+    border-radius: 6px;
     border: 1px solid var(--sage-border);
   }
   .case-date { font-size: 13px; color: var(--text-light); }
@@ -443,7 +428,7 @@
     font-weight: 500;
     background: var(--bg-light);
     padding: 3px 10px;
-    border-radius: 20px;
+    border-radius: 6px;
     border: 1px solid var(--border);
   }
   .timeline-company { font-size: 14px; font-weight: 500; color: var(--sage-dark); margin-bottom: 8px; }
@@ -455,7 +440,7 @@
   #toolkit { background: var(--bg-light); }
   #toolkit .section-intro { margin-bottom: 36px; }
   .tool-strip { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tool-chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--white); border: 1px solid var(--border); border-radius: 50px; }
+  .tool-chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; }
   .tool-chip img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
   .tool-name { font-size: 14px; font-weight: 500; color: var(--text); }
 
@@ -480,7 +465,7 @@
     font-size: 13px;
     font-weight: 500;
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: 6px;
     transition: background 0.2s;
   }
   .tag:hover { background: rgba(114,176,138,0.18); }
@@ -499,7 +484,7 @@
     font-size: 13px;
     font-weight: 500;
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: 6px;
     margin-bottom: 32px;
   }
   .availability-badge::before { content: ''; width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
@@ -564,7 +549,6 @@
   /* ─── TIGHTER LAYOUT ─── */
   section { padding: 56px 48px; }
   #hero { padding: 112px 48px 56px; }
-  .hero-badge { margin-bottom: 20px; }
   .hero-tags { margin-bottom: 28px; }
   .section-label { margin-bottom: 10px; }
   .section-title { font-size: clamp(28px, 3vw, 38px); margin-bottom: 10px; }
@@ -579,6 +563,9 @@
   .pillar { padding: 20px; }
   .pillar-icon { margin-bottom: 10px; }
   .pillar h3 { font-size: 19px; margin-bottom: 8px; }
+  .pillar { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; column-gap: 12px; row-gap: 12px; }
+  .pillar-icon, .pillar h3 { margin-bottom: 0; }
+  .pillar p { grid-column: 1 / -1; }
   .services-note { margin-top: 24px; }
   .services-note p { color: var(--text-muted); }
   .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
@@ -606,7 +593,7 @@
   .nav-logo span, .footer-name span, .nav-links a:hover, .footer-links a:hover, #credentials .section-label, .cred-year, .tags-label, .tag { color: #E0F0E5; }
   .cred-year { opacity: 1; }
   .hero-h1 span { color: #4D8A68; }
-  .hero-badge, .btn-secondary, .contact-left a[aria-label] { color: #3A6B4F !important; }
+  .btn-secondary, .contact-left a[aria-label] { color: #3A6B4F !important; }
   .btn-primary, .nav-cta { background: #3A6B4F !important; color: #fff !important; }
   .btn-primary:hover, .nav-cta:hover { background: #2D4A38 !important; }
   .nav-cta { background: #fff !important; color: #2D4A38 !important; }
@@ -654,7 +641,10 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#hero" class="nav-logo">Sarah <span>Kwenda</span></a>
+  <div class="nav-brand">
+    <a href="#hero" class="nav-logo">Sarah <span>Kwenda</span></a>
+    <div class="nav-meta"><span>Johannesburg, SA</span><span class="nav-open">Open to Collaborate</span></div>
+  </div>
   <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
     <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -662,7 +652,6 @@
   <ul class="nav-links" id="nav-links">
     <li><a href="#about">Who I Am</a></li>
     <li><a href="#services">What I Do</a></li>
-    <li><a href="#work">My Work</a></li>
     <li><a href="#experience">Where I've Been</a></li>
   </ul>
 </nav>
@@ -673,7 +662,6 @@
     <img src="assets/sarah-2.jpg" alt="Sarah Kwenda, fintech Product Owner in Johannesburg">
   </div>
   <div class="hero-inner">
-    <div class="hero-badge">Open to Collaborate</div>
     <h1 class="hero-h1">Good products<br><span>don't happen by accident.</span></h1>
     <p class="hero-sub">I turn business intent into engineering clarity - a decade across startups, regulated fintech, and the complex, beautiful chaos of emerging markets. Same gap between vision and delivery, every time. The team always ships.</p>
     <div class="hero-tags">
@@ -681,10 +669,9 @@
       <span class="hero-tag">AI-Augmented Delivery</span>
       <span class="hero-tag">Fintech</span>
       <span class="hero-tag">Emerging Markets</span>
-      <span class="hero-tag">Johannesburg, SA</span>
     </div>
     <div class="hero-buttons">
-      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#work" class="link-quiet">View My Work</a>
       <a href="#contact" class="link-quiet">Let's chat</a>
     </div>
   </div>
@@ -983,7 +970,6 @@
     <a href="https://www.linkedin.com/in/sarah-kwenda/" target="_blank">LinkedIn</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI1btHX3aTPlTj3uEIffLX-FCbWsrBd7g-l1ECPt2q0LjP-g/viewform" target="_blank" rel="noopener">Everyday AI &#10022;</a>
   </div>
-  <div class="footer-copy">Johannesburg, South Africa</div>
 </footer>
 
 <script>
