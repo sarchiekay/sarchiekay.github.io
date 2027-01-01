@@ -125,6 +125,8 @@
     transition: background 0.2s !important;
   }
   .nav-cta:hover { background: var(--sage-dark) !important; }
+  .nav-links a { white-space: nowrap; }
+  .nav-links a.nav-learn { border: 1px solid rgba(255,255,255,0.6); border-radius: 8px; padding: 7px 14px; }
   .nav-toggle {
     display: none;
     width: 44px; height: 44px;
@@ -544,15 +546,11 @@
   }
   .contact-right h3 { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
   .contact-right p { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 28px; line-height: 1.6; }
-  .open-to-list { display: flex; flex-direction: column; gap: 12px; }
-  .open-to-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: rgba(255,255,255,0.65);
-  }
-  .open-to-item::before { content: ''; width: 6px; height: 6px; background: var(--sage); border-radius: 50%; flex-shrink: 0; }
+  .open-to-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .open-to-item { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.92); }
+  .open-to-item span { font-size: 20px; line-height: 1; flex-shrink: 0; transition: transform 0.2s; }
+  .open-to-item:hover span { transform: scale(1.25) rotate(-8deg); }
+  @media (prefers-reduced-motion: reduce) { .open-to-item span, .open-to-item:hover span { transition: none; transform: none; } }
 
   /* ─── FOOTER ─── */
   footer {
@@ -608,7 +606,6 @@
   .contact-grid { gap: 32px; margin-top: 12px; }
   .contact-right { padding: 28px; }
   .contact-right p { margin-bottom: 16px; }
-  .open-to-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 
   .timeline-desc { font-size: 13.5px; line-height: 1.6; max-width: 900px; margin-top: 4px; }
   .tags-wrap { gap: 6px; }
@@ -634,7 +631,7 @@
     .hero-photo { width: 240px; }
     .how-grid, .about-text { grid-template-columns: 1fr; columns: 1; }
   }
-  @media (max-width: 768px) {
+  @media (max-width: 960px) {
     nav { padding: 0 24px; }
     .nav-toggle { display: flex; }
     .nav-links { display: none; }
@@ -651,12 +648,15 @@
       box-shadow: 0 16px 32px rgba(45,74,56,0.25);
     }
     .nav-links.open a { display: block; padding: 14px 0; font-size: 16px; color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .nav-links.open a.nav-learn { border-width: 0 0 1px; border-color: rgba(255,255,255,0.12); border-radius: 0; padding: 14px 0; }
     .nav-links.open .nav-cta { margin-top: 16px; padding: 12px 22px; text-align: center; border-bottom: none; }
+  }
+
+  @media (max-width: 768px) {
     section { padding: 40px 24px; }
     #hero { padding: 88px 24px 40px; }
     .contact-grid, .creds-grid { grid-template-columns: 1fr; gap: 32px; }
     .pillars { grid-template-columns: 1fr; }
-    .open-to-list { grid-template-columns: 1fr; }
     .case { grid-template-columns: 1fr; }
     .case-number { display: none; }
     footer { padding: 24px; flex-direction: column; text-align: center; }
@@ -679,8 +679,7 @@
     <li><a href="#services">What I Do</a></li>
     <li><a href="#work">My Work</a></li>
     <li><a href="#experience">Where I've Been</a></li>
-    <li><a href="#toolkit">Toolkit</a></li>
-    <li><a href="#contact" class="nav-cta">Let's Connect</a></li>
+    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdI1btHX3aTPlTj3uEIffLX-FCbWsrBd7g-l1ECPt2q0LjP-g/viewform" class="nav-learn" target="_blank" rel="noopener">Everyday AI &#10022;</a></li>
   </ul>
 </nav>
 
@@ -1028,14 +1027,13 @@
         <h3>Keen to explore</h3>
         <p>I'm selective about where I put my energy. Here's what I'm genuinely excited about right now.</p>
         <div class="open-to-list">
-          <div class="open-to-item">Fintech, payments &amp; financial services</div>
-          <div class="open-to-item">Aviation tech - operations, booking, passenger experience</div>
-          <div class="open-to-item">Medical tech &amp; digital health</div>
-          <div class="open-to-item">Roles with regional or global travel exposure</div>
-          <div class="open-to-item">Products built for emerging markets in Africa</div>
-          <div class="open-to-item">Fractional PO or consulting engagements</div>
-          <div class="open-to-item">Coffee tech</div>
-          <div class="open-to-item">Real estate tech</div>
+          <div class="open-to-item"><span aria-hidden="true">💳</span>Fintech &amp; payments</div>
+          <div class="open-to-item"><span aria-hidden="true">✈️</span>Aviation tech</div>
+          <div class="open-to-item"><span aria-hidden="true">🩺</span>Health tech</div>
+          <div class="open-to-item"><span aria-hidden="true">🌍</span>Roles with global travel</div>
+          <div class="open-to-item"><span aria-hidden="true">🚀</span>Products for African markets</div>
+          <div class="open-to-item"><span aria-hidden="true">🤝</span>Fractional PO &amp; consulting</div>
+          <div class="open-to-item"><span aria-hidden="true">☕</span>Coffee tech</div>
         </div>
       </div>
     </div>
@@ -1046,11 +1044,10 @@
 <footer>
   <div class="footer-name">Sarah <span>Kwenda</span></div>
   <div class="footer-links">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#experience">Where I've Been</a>
+    <a href="#toolkit">Toolkit</a>
     <a href="mailto:sarahskwenda@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/sarah-kwenda/" target="_blank">LinkedIn</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI1btHX3aTPlTj3uEIffLX-FCbWsrBd7g-l1ECPt2q0LjP-g/viewform" target="_blank" rel="noopener">Everyday AI &#10022;</a>
   </div>
   <div class="footer-copy">Johannesburg, South Africa</div>
 </footer>
